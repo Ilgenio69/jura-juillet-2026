@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Séjour Jura — 9 au 11 juillet 2026</title>
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --ink:#2b2b2b; --muted:#6b6b6b;
+    --line:#e9e2d6; --accent:#2f7d5b; --accent2:#e07a3f; --sun:#f4b942;
+    --top:#2f7d5b; --bien:#4a8ac0; --moy:#e0a53f; --danger:#c9503c;
+    --shadow:0 2px 14px rgba(60,40,10,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+  header.hero{background:linear-gradient(135deg,#2f7d5b,#3a9d6f);color:#fff;border-radius:18px;
+    padding:28px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  header.hero h1{margin:0 0 4px;font-size:28px;letter-spacing:-.4px}
+  header.hero .sub{opacity:.92;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px;border-radius:20px;font-size:13px;font-weight:500}
+  .heat{background:#fff4e2;border:1px solid #f3d9ac;border-radius:14px;padding:14px 18px;margin:18px 0;
+    display:flex;gap:12px;align-items:flex-start}
+  .heat .icon{font-size:22px}
+  .heat b{color:var(--accent2)}
+  h2{margin:34px 0 12px;font-size:20px;display:flex;align-items:center;gap:9px;letter-spacing:-.3px}
+  h2 .n{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .legend{font-size:12.5px;color:var(--muted);margin:-4px 0 14px}
+  .legend .lk{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;background:#f6f2ea;color:var(--accent);margin:0 2px}
+  .days{display:grid;grid-template-columns:1fr;gap:16px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+  .day h3{margin:0 0 2px;font-size:17px}
+  .day .tag{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .slot{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+  .slot:first-of-type{border-top:none}
+  .slot .t{min-width:82px;font-weight:700;color:var(--accent);font-size:13.5px}
+  .slot .c{flex:1}
+  .note-alt{background:#fbf3ea;border-left:3px solid var(--accent2);border-radius:8px;padding:8px 12px;font-size:13px;margin-top:10px}
+  .plan-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fbfaf7}
+  .plan.a{border-left:4px solid var(--accent)}
+  .plan.b{border-left:4px solid var(--accent2)}
+  .plan h4{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;gap:7px}
+  .plan h4 .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff}
+  .plan.a .badge{background:var(--accent)}
+  .plan.b .badge{background:var(--accent2)}
+  .plan ul{margin:0;padding-left:18px}
+  .plan li{margin:4px 0;font-size:13.5px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);font-size:13.5px}
+  th{background:#f0ebe1;text-align:left;padding:11px 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:#5a5145}
+  td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+  .note{font-weight:800}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap}
+  .p-top{background:var(--top)} .p-bien{background:var(--bien)} .p-moy{background:var(--moy)} .p-dng{background:var(--danger)}
+  .flag{font-size:12px;white-space:nowrap}
+  .ok{color:var(--top);font-weight:700}.warn{color:var(--danger);font-weight:700}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #bcd8ca}
+  a:hover{border-color:var(--accent)}
+  .lks{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
+  .lks a{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--accent);background:#f6f2ea;border-bottom:1px solid var(--line)}
+  .lks a:hover{background:#eae2d3;border-color:#cbbfa8}
+  .il{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:0 7px;color:var(--accent);background:#f6f2ea;border-bottom:1px solid var(--line);white-space:nowrap}
+  .idk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .idk .row{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+  .idk .row:first-child{border-top:none}
+  .idk .h{min-width:150px;font-weight:700;color:var(--accent2)}
+  .checklist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow)}
+  .checklist li{margin:7px 0}
+  .foot{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
+  .kmini{font-size:12px;color:var(--muted)}
+  @media(max-width:680px){.plan-split{grid-template-columns:1fr}.slot .t{min-width:64px}
+    table{font-size:12.5px}.idk .h{min-width:110px}}
+  @media print{body{background:#fff}.day,table,.idk,.checklist,header.hero{box-shadow:none}
+    header.hero{background:#2f7d5b !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pill,.plan.a,.plan.b{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🏔️ Séjour Jura — en famille</h1>
+    <div class="sub">Base : Vevy (Hauteroche, 39570) · <b>Jeudi 9 → Samedi 11 juillet 2026</b></div>
+    <div class="meta">
+      <span class="chip">👧🧒👶 3 enfants · 4, 6 & 8 ans</span>
+      <span class="chip">🏊 2 non-nageurs · baignade surveillée</span>
+      <span class="chip">🥗 Cuisine fraîche, pas de junk</span>
+      <span class="chip">⚡ Déplacements Tesla</span>
+    </div>
+  </header>
+
+  <div class="heat">
+    <span class="icon">🌡️</span>
+    <div><b>Canicule, pas de pluie.</b> Prévisions Vevy : <b>34 °C</b> jeudi · <b>36 °C</b> vendredi · <b>35 °C</b> samedi, grand soleil.
+    Le fil rouge n'est donc pas la météo mais la <b>gestion de la chaleur</b> : extérieur le matin, <b>eau ombragée ou lieux climatisés</b> de 12 h à 17 h, retour avant 18 h.</div>
+  </div>
+
+  <!-- PROGRAMME -->
+  <h2><span class="n">1</span> Le programme jour par jour</h2>
+  <div class="days">
+
+    <div class="day">
+      <h3>🚗 Jeudi 9 — Arrivée 12 h, mais <span style="color:var(--accent2)">logement seulement à 16 h</span></h3>
+      <div class="tag">Pas d'accès au gîte avant 16 h, et pas de resto à l'arrivée → on prend un pique-nique et on remplit l'entre-deux au frais.</div>
+      <div class="slot"><div class="t">Sur la route</div><div class="c">Plein au <b>Superchargeur de l'Aire du Jura (A39, Arlay)</b> avant d'arriver. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Superchargeur+Tesla+Aire+du+Jura+Arlay">📍 Maps</a></span></div></div>
+      <div class="slot"><div class="t">~12 h</div><div class="c"><b>Courses</b> à Lons : de quoi pique-niquer + provisions du séjour. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=supermarche+Lons-le-Saunier">📍 Supermarchés Lons</a></span></div></div>
+      <div class="slot"><div class="t">12 h 30–16 h</div><div class="c">Cap sur <b>Baume-les-Messieurs</b> (~15 min) : <b>pique-nique à l'ombre de la reculée</b>, puis <b>Grottes de Baume (11 °C)</b> — le refuge parfait au pic de chaleur, sans avoir besoin du logement. Petite balade dans le village classé. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Grottes+de+Baume-les-Messieurs">📍 Maps</a> <a href="https://www.google.com/search?q=Grottes+de+Baume-les-Messieurs+avis">★ Avis & photos</a></span></div></div>
+      <div class="slot"><div class="t">16 h</div><div class="c">Check-in Airbnb, installation.</div></div>
+      <div class="slot"><div class="t">Soir</div><div class="c">Dîner au gîte, repos (les petits dorment mal la 1<sup>re</sup> nuit hors de chez eux).</div></div>
+      <div class="note-alt">🔄 <b>Variante</b> si vous préférez l'eau dès le 1<sup>er</sup> jour : pique-nique à l'ombre + <b>baignade au lac de Chalain</b> (mais midi = pic de foule et de chaleur ; la grotte est plus confortable).</div>
+    </div>
+
+    <div class="day">
+      <h3>🎪 Vendredi 10 — Le plus chaud (36 °C) · <span style="color:var(--accent2)">2 plans, on décide sur place</span></h3>
+      <div class="tag">Idéklic est le choix idéal (climatisé/salle), <b>mais la billetterie est physique et peut être pleine</b> → Plan B prêt.</div>
+      <div class="plan-split">
+        <div class="plan a">
+          <h4><span class="badge">PLAN A</span> Festival Idéklic + Musée du Jouet · Moirans</h4>
+          <ul>
+            <li><b>9 h 30</b> — billetterie <b>Place de la Mairie</b> : badges ateliers + réserver « Méchant Loup » 12 h 10 (dès 5 ans). <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Place+de+la+Mairie+Moirans-en-Montagne">📍 Mairie</a></span></li>
+            <li><b>Matin</b> — ateliers pour les 3 + spectacle de rue.</li>
+            <li><b>12 h–16 h (pic 36°)</b> — spectacle en salle, déjeuner, <b>Musée du Jouet climatisé</b>, puis « Filles & Soie » 14 h. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Musee+du+Jouet+Moirans-en-Montagne">📍 Musée</a></span></li>
+            <li>Recharge voiture au Champ de Foire pendant la journée. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=borne+recharge+Champ+de+Foire+Moirans-en-Montagne">📍 Borne</a></span></li>
+          </ul>
+        </div>
+        <div class="plan b">
+          <h4><span class="badge">PLAN B</span> Nature & eau (si Idéklic complet)</h4>
+          <ul>
+            <li><b>Matin frais</b> — <b>Cascades du Hérisson</b> : cascade de l'Éventail à 5-10 min du parking, gorge ombragée. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Cascades+du+Herisson+Maison+des+Cascades">📍 Maps</a></span></li>
+            <li><b>Midi</b> — déjeuner à <b>La Maison du Lac Chalain</b> (terrasse ombragée + aire de jeux). <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=La+Maison+du+Lac+Chalain+Doucier">📍 Maps</a></span></li>
+            <li><b>Après-midi</b> — <b>baignade au lac de Chalain</b> (ombre + surveillance). <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Plage+de+Doucier+Lac+de+Chalain">📍 Maps</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="day">
+      <h3>🎒 Samedi 11 — Départ · matin seulement · <span style="color:var(--accent2)">à décider ensemble</span></h3>
+      <div class="tag">Une dernière activité courte au frais avant la route (selon l'heure de départ).</div>
+      <div class="slot"><div class="t">Option 1</div><div class="c"><b>Dernier bain au lac de Chalain</b> — valeur sûre, les enfants adorent. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Plage+de+Doucier+Lac+de+Chalain">📍 Maps</a></span></div></div>
+      <div class="slot"><div class="t">Option 2</div><div class="c"><b>Site des dinosaures de Loulle</b> (gratuit, court) tôt le matin — le petit a son moment dino ; sur la route de l'A39. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Site+empreintes+dinosaures+Loulle">📍 Maps</a> <a href="https://www.google.com/search?q=Site+empreintes+dinosaures+Loulle+avis">★ Avis</a></span></div></div>
+      <div class="slot"><div class="t">Option 3 ⭐</div><div class="c"><b>Rando du lac de Bonlieu</b> (boucle ~3,5 km, ~1h05, comptez 1h30 avec les enfants) — <b>ombragée, plate, en boucle, parking gratuit</b> : la meilleure « belle vue » pour vous en canicule. Montée courte au <b>Belvédère de la Ronde</b> pour le panorama. ⚠️ Baignade interdite (lac protégé) → c'est une balade, pas un bain. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Lac+de+Bonlieu+parking+village">📍 Maps</a> <a href="https://www.google.com/search?q=tour+du+lac+de+Bonlieu+randonnee+avis">★ Avis & photos</a> <a href="https://www.visorando.com/randonnee-le-lac-de-bonlieu/">🥾 Visorando</a></span></div></div>
+      <div class="slot"><div class="t">Option 4</div><div class="c"><b>Pic de l'Aigle</b> (AR ~1 h) — vue plus spectaculaire mais montée raide et peu d'ombre : pour les plus sportifs, tôt le matin uniquement. <span class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Pic+de+l+Aigle+La+Chaux-du-Dombief">📍 Maps</a></span></div></div>
+      <div class="slot"><div class="t">Départ</div><div class="c">Rangement + route, plein au Superchargeur d'Arlay en repartant.</div></div>
+    </div>
+
+  </div>
+
+  <!-- ACTIVITÉS -->
+  <h2><span class="n">2</span> Les activités, passées au crible</h2>
+  <div class="legend">Note Google réelle · verdict · comportement en canicule. Sur chaque ligne : <span class="lk">📍 Maps</span> (itinéraire) et <span class="lk">★ Avis & photos</span> (fiche Google). Distances depuis Vevy : Lons 5-10 min · Baume 15 min · Chalain/Clairvaux 25 min · Loulle 35 min · Moirans 50 min.</div>
+  <table>
+    <thead><tr><th>Activité</th><th>Note</th><th>Verdict</th><th>Canicule</th><th>À savoir</th></tr></thead>
+    <tbody>
+      <tr><td><b>Lac de Chalain</b> (plage Doucier)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Plage+de+Doucier+Lac+de+Chalain">📍 Maps</a><a href="https://www.google.com/search?q=Lac+de+Chalain+plage+Doucier+avis">★ Avis & photos</a></div></td><td class="note">4,5<span class="kmini"> · 1440</span></td><td><span class="pill p-top">Top</span></td><td class="flag ok">✅ Bon</td><td>Lac naturel, plages ombragées, surveillé 11-18 h. Foule +++ → arriver avant 11 h. Parking 5-8 €. <b>Le meilleur bain.</b></td></tr>
+      <tr><td><b>Musée du Jouet</b> (Moirans)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Musee+du+Jouet+Moirans-en-Montagne">📍 Maps</a><a href="https://www.google.com/search?q=Musee+du+Jouet+Moirans-en-Montagne+avis">★ Avis & photos</a></div></td><td class="note">4,4<span class="kmini"> · 2792</span></td><td><span class="pill p-top">Top</span></td><td class="flag ok">✅✅ Idéal</td><td><b>Entièrement climatisé</b>, 4-8 ans parfait, 7j/7. Même ville qu'Idéklic.</td></tr>
+      <tr><td><b>Cascades du Hérisson</b> (Éventail)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Cascades+du+Herisson+Maison+des+Cascades">📍 Maps</a><a href="https://www.google.com/search?q=Cascades+du+Herisson+Eventail+avis">★ Avis & photos</a></div></td><td class="note">4,4<span class="kmini"> · 1215</span></td><td><span class="pill p-top">Top</span></td><td class="flag ok">✅ Bon</td><td>Gorge fraîche, Éventail à 5-10 min du parking. ⚠️ Débit faible en été, parking ~15 €.</td></tr>
+      <tr><td><b>Pic de l'Aigle</b> / Belvédère 4 Lacs<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Pic+de+l+Aigle+La+Chaux-du-Dombief">📍 Maps</a><a href="https://www.google.com/search?q=Pic+de+l+Aigle+belvedere+4+lacs+avis">★ Avis & photos</a></div></td><td class="note">4,6<span class="kmini"> · 223</span></td><td><span class="pill p-top">Top (vue)</span></td><td class="flag warn">⚠️ Dur</td><td>Vue superbe mais montée raide, peu d'ombre → <b>tôt le matin uniquement</b>, dur pour le 4 ans.</td></tr>
+      <tr><td><b>Rando du lac de Bonlieu</b> (boucle + belvédère)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Lac+de+Bonlieu+parking+village">📍 Maps</a><a href="https://www.google.com/search?q=tour+du+lac+de+Bonlieu+randonnee+avis">★ Avis & photos</a></div></td><td class="note">★<span class="kmini"> AllTrails</span></td><td><span class="pill p-top">Top (rando)</span></td><td class="flag ok">✅✅ Ombragée</td><td><b>La meilleure rando famille</b> : boucle ~3,5 km, plate, en forêt, parking gratuit, dès 4-5 ans. Belvédère de la Ronde pour la vue. ⚠️ Baignade interdite.</td></tr>
+      <tr><td><b>Maison de La Vache qui rit</b> (Lons)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Maison+de+La+Vache+qui+rit+Lons-le-Saunier">📍 Maps</a><a href="https://www.google.com/search?q=Maison+de+La+Vache+qui+rit+Lons+avis">★ Avis & photos</a></div></td><td class="note">4,3<span class="kmini"> · 3049</span></td><td><span class="pill p-bien">Bien</span></td><td class="flag">🟠 Moyen</td><td>Ludique, tout proche. Partie historique peu climatisée. Cher pour la durée.</td></tr>
+      <tr><td><b>Grottes de Baume-les-Messieurs</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Grottes+de+Baume-les-Messieurs">📍 Maps</a><a href="https://www.google.com/search?q=Grottes+de+Baume-les-Messieurs+avis">★ Avis & photos</a></div></td><td class="note">4,0<span class="kmini"> · 346</span></td><td><span class="pill p-bien">Bien</span></td><td class="flag ok">✅✅ Refuge 11°C</td><td>Parfait par forte chaleur (veste !). ⚠️ 115 marches, étroit → peu adapté au 4 ans. ~10,50 €/7 €.</td></tr>
+      <tr><td><b>Plage de Clairvaux-les-Lacs</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Plage+de+Clairvaux-les-Lacs">📍 Maps</a><a href="https://www.google.com/search?q=Plage+de+Clairvaux-les-Lacs+avis">★ Avis & photos</a></div></td><td class="note">3,8<span class="kmini"> · 129</span></td><td><span class="pill p-moy">Moyen</span></td><td class="flag ok">✅ OK</td><td>Plus près, surveillé, peu profond. ⚠️ Lac artificiel <b>bâché au fond</b> (on ne voit rien). Chalain est plus beau.</td></tr>
+      <tr><td><b>Site dino de Loulle</b> (gratuit)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Site+empreintes+dinosaures+Loulle">📍 Maps</a><a href="https://www.google.com/search?q=Site+empreintes+dinosaures+Loulle+avis">★ Avis & photos</a></div></td><td class="note">3,7<span class="kmini"> · 623</span></td><td><span class="pill p-moy">Moyen</span></td><td class="flag warn">❌ Plein soleil</td><td>Pour le petit féru de dinos, mais traces <b>peinturlurées</b> (déçoit certains). Gratuit, court, à faire tôt.</td></tr>
+      <tr><td><b>Cascade des Tufs</b> (Baume)<div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Cascade+des+Tufs+Baume-les-Messieurs">📍 Maps</a><a href="https://www.google.com/search?q=Cascade+des+Tufs+Baume-les-Messieurs+avis">★ Avis & photos</a></div></td><td class="note">4,4<span class="kmini"> · 326</span></td><td><span class="pill p-bien">Bien*</span></td><td class="flag warn">❌ Souvent à sec l'été</td><td>Sublime avec de l'eau, décevant sans. À ne viser que si l'eau est confirmée. Baignade interdite.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- RESTOS -->
+  <h2><span class="n">3</span> Où manger (healthy, familles)</h2>
+  <table>
+    <thead><tr><th>Restaurant</th><th>Où</th><th>Note</th><th>Cuisine</th><th>Famille</th></tr></thead>
+    <tbody>
+      <tr><td><b>La Maison du Lac Chalain</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=La+Maison+du+Lac+Chalain+Doucier">📍 Maps</a><a href="https://www.google.com/search?q=La+Maison+du+Lac+Chalain+Doucier+avis">★ Avis</a></div></td><td>Doucier (bord du lac)</td><td class="note">4,6</td><td>Locavore, potager, de saison</td><td><b>Terrasse ombragée + aire de jeux</b>, menu enfant 12 €</td></tr>
+      <tr><td><b>Le Pic Vert</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Le+Pic+Vert+Doucier">📍 Maps</a><a href="https://www.google.com/search?q=Le+Pic+Vert+Doucier+restaurant+avis">★ Avis</a></div></td><td>Doucier</td><td class="note">4,6</td><td>Française, produits locaux</td><td>Terrasse, très famille</td></tr>
+      <tr><td><b>Le Bistrot des Marronniers</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Le+Bistrot+des+Marronniers+Lons-le-Saunier">📍 Maps</a><a href="https://www.google.com/search?q=Le+Bistrot+des+Marronniers+Lons-le-Saunier+avis">★ Avis</a></div></td><td>Lons-le-Saunier</td><td class="note">4,5</td><td>Terroir régional</td><td>Menu enfant 13 €, espace bébé</td></tr>
+      <tr><td><b>Le Grand Jardin</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=Le+Grand+Jardin+Baume-les-Messieurs">📍 Maps</a><a href="https://www.google.com/search?q=Le+Grand+Jardin+Baume-les-Messieurs+avis">★ Avis</a></div></td><td>Baume-les-Messieurs</td><td class="note">4,5</td><td>Terroir maison (Maître Restaurateur)</td><td>Terrasse vue abbaye, chaises hautes</td></tr>
+      <tr><td><b>La Chaumière du Lac</b><div class="lks"><a href="https://www.google.com/maps/search/?api=1&query=La+Chaumiere+du+Lac+Clairvaux-les-Lacs">📍 Maps</a><a href="https://www.google.com/search?q=La+Chaumiere+du+Lac+Clairvaux-les-Lacs+avis">★ Avis</a></div></td><td>Clairvaux-les-Lacs</td><td class="note">4,1</td><td>Jurassienne 100 % maison</td><td>2 terrasses vue lac</td></tr>
+    </tbody>
+  </table>
+  <p class="kmini">👉 <b>La Maison du Lac Chalain</b> se combine parfaitement avec une journée baignade (terrasse ombragée + aire de jeux).</p>
+
+  <!-- IDEKLIC -->
+  <h2><span class="n">4</span> Focus Festival Idéklic (Moirans)</h2>
+  <div class="idk">
+    <div class="row"><div class="h">Verdict</div><div><b class="ok">Vendredi, ça vaut le coup</b> — surtout pour le 6 et le 8 ans. Le petit de 4 ans est un peu jeune pour les spectacles → <b>ce sont les ateliers qui le portent</b> (dès 2-4 ans).</div></div>
+    <div class="row"><div class="h">Billetterie</div><div><b>En ligne fermée → uniquement sur place</b>, Place de la Mairie, 9 h-17 h. Peut être complet malgré l'annonce du site → garder le Plan B (nature & eau) sous le coude. <a href="https://www.google.com/maps/search/?api=1&query=Place+de+la+Mairie+Moirans-en-Montagne">📍 Maps</a></div></div>
+    <div class="row"><div class="h">Tarifs</div><div>Spectacles 8 € enfant / 12 € adulte (beaucoup de gratuits). Badge ateliers 12 €/jour (+4 ans), 5 €/jour (-4 ans) — obligatoire même sans réserver.</div></div>
+    <div class="row"><div class="h">Spectacles vendredi</div><div>« <b>L'Affaire Méchant Loup</b> » (ombres, dès 5 ans) 12 h 10 & 16 h 45 — le meilleur pour les trois · « Filles & Soie » (dès 6 ans) 14 h · « Terrier » (dès 7 ans) 13 h 15. <b>Tous en salle = au frais.</b></div></div>
+    <div class="row"><div class="h">Contact</div><div>03 84 42 00 28 · <a href="https://www.ideklic.fr/le-programme-du-festival-spectacle-et-atelier/">programme complet</a></div></div>
+  </div>
+
+  <!-- TESLA -->
+  <h2><span class="n">5</span> Recharge Tesla</h2>
+  <table>
+    <thead><tr><th>Borne</th><th>Type</th><th>Où</th><th>Usage</th></tr></thead>
+    <tbody>
+      <tr><td><b>Superchargeur Aire du Jura (A39)</b> <a class="il" href="https://www.google.com/maps/search/?api=1&query=Superchargeur+Tesla+Aire+du+Jura+Arlay">📍</a></td><td>Tesla V3 · 250 kW</td><td>Arlay (~12 km)</td><td><b>Plein à l'arrivée et au départ</b> — sur la route.</td></tr>
+      <tr><td>Freshmile <a class="il" href="https://www.google.com/maps/search/?api=1&query=borne+recharge+electrique+Hauteroche+39570">📍</a></td><td>~22 kW</td><td><b>Hauteroche (Vevy)</b></td><td>Appoint tranquille depuis la base.</td></tr>
+      <tr><td>Colruyt / Super U <a class="il" href="https://www.google.com/maps/search/?api=1&query=borne+recharge+electrique+Champagnole">📍</a></td><td>~50 kW</td><td>Champagnole (~35 km)</td><td>Recharger pendant le site dino de Loulle.</td></tr>
+      <tr><td>Champ de Foire <a class="il" href="https://www.google.com/maps/search/?api=1&query=borne+recharge+electrique+Moirans-en-Montagne">📍</a></td><td>~22 kW</td><td>Moirans (~50 km)</td><td>Recharger pendant Idéklic + Musée du Jouet.</td></tr>
+      <tr><td>—</td><td>rien sur site</td><td>Chalain / Doucier</td><td>Recharger avant (Champagnole) ou après (Hauteroche).</td></tr>
+    </tbody>
+  </table>
+  <p class="kmini">Vérifier la dispo/puissance réelle sur Chargemap ou ABRP avant (hors Arlay, souvent AC 22 kW = lent).</p>
+
+  <!-- CHECKLIST -->
+  <h2><span class="n">6</span> À faire & à emporter</h2>
+  <div class="checklist">
+    <b>À caler avant / le jour même :</b>
+    <ul>
+      <li><b>Jeudi midi</b> : acheter le <b>pique-nique + provisions</b> (pas de resto à l'arrivée, logement à 16 h) → puis Baume-les-Messieurs.</li>
+      <li><b>Vendredi</b> : arriver à Moirans <b>~9 h 30</b> à la billetterie (badges + Méchant Loup 12 h 10). Si complet → bascule Plan B (nature & eau).</li>
+      <li>Réserver un resto pour un midi : <b>La Maison du Lac Chalain</b> (jour baignade).</li>
+      <li>Plein Tesla à <b>Arlay</b> à l'arrivée ; vérifier la borne de Hauteroche sur Chargemap.</li>
+      <li>Décider ensemble le programme du samedi matin (bain / dino / Pic de l'Aigle).</li>
+    </ul>
+    <b>Kit canicule (en permanence dans le coffre) :</b>
+    <ul>
+      <li>Eau ++, chapeaux, crème SPF 50, brumisateur.</li>
+      <li>Maillots + serviettes + pelles/seaux + brassards des petits.</li>
+      <li>Une <b>petite veste</b> par enfant (grottes de Baume à 11 °C, jeudi).</li>
+      <li>Glacière pour le pique-nique du jeudi (chaleur).</li>
+    </ul>
+  </div>
+
+  <div class="foot">Recherches & itinéraire préparés le 8 juillet 2026 · notes Google et horaires susceptibles d'évoluer.</div>
+
+</div>
+</body>
+</html>
